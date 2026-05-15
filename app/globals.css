@@ -1,0 +1,174 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Fraunces (variable serif), Instrument Sans, JetBrains Mono via Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+:root {
+  --paper: #faf7f2;
+  --paper-deep: #f0ebe0;
+  --ink: #1a1612;
+  --rule: #d9d2c4;
+  --amber: #d4a44a;
+}
+
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+  font-feature-settings: 'ss01', 'cv11';
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Subtle paper-like grain texture on the body */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.025;
+  z-index: 100;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, serif;
+  font-variation-settings: 'opsz' 144, 'SOFT' 50;
+}
+
+.font-mono {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+/* Aperture mark — a subtle camera iris built from CSS */
+.aperture-mark {
+  position: relative;
+  width: 1.5rem;
+  height: 1.5rem;
+  border-radius: 9999px;
+  border: 1.5px solid currentColor;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.aperture-mark::before {
+  content: '';
+  position: absolute;
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 9999px;
+  background: currentColor;
+}
+
+/* Selection */
+::selection {
+  background: var(--amber);
+  color: var(--ink);
+}
+
+/* Custom scrollbar — slim, paper-toned */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--rule);
+  border-radius: 0;
+  border: 2px solid var(--paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--ink);
+}
+
+/* Reusable button styles */
+.btn {
+  @apply inline-flex items-center gap-2 px-5 py-2.5 font-medium tracking-tight transition-all;
+  border: 1.5px solid var(--ink);
+}
+.btn-primary {
+  @apply btn bg-ink-900 text-ink-50;
+}
+.btn-primary:hover {
+  background: var(--amber);
+  color: var(--ink);
+  border-color: var(--ink);
+}
+.btn-ghost {
+  @apply btn bg-transparent text-ink-900;
+}
+.btn-ghost:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+/* Form inputs — editorial, no rounded corners */
+.input {
+  @apply w-full px-4 py-2.5 bg-transparent border-b border-ink-200 text-ink-900 outline-none transition-colors;
+  font-family: 'Instrument Sans', system-ui, sans-serif;
+}
+.input:focus {
+  border-color: var(--amber);
+}
+
+/* Card surface */
+.card {
+  @apply bg-ink-50 border border-ink-200;
+  position: relative;
+}
+
+/* Decorative corner notch (top-right) for cards */
+.card-notch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 0.75rem;
+  height: 0.75rem;
+  background: var(--paper);
+  border-left: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Status pills */
+.pill {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-mono uppercase tracking-wider;
+  border: 1px solid currentColor;
+}
+.pill-pending     { color: #7a7264; }
+.pill-pending_review { color: var(--amber); }
+.pill-processing  { color: var(--amber); }
+.pill-in_progress { color: var(--amber); }
+.pill-completed   { color: #5a6b4f; }
+.pill-partial_failure { color: #b8862a; }
+.pill-failed      { color: #9c4a3a; }
+.pill-active      { color: #5a6b4f; }
+.pill-deprecated  { color: #7a7264; }
+.pill-removed     { color: #9c4a3a; }
+
+/* Animated dot for in-progress states */
+.pulse-dot {
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  border-radius: 9999px;
+  background: currentColor;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+@keyframes pulse {
+  0%, 100% { opacity: 0.3; transform: scale(0.85); }
+  50%      { opacity: 1; transform: scale(1.1); }
+}
+
+/* Subtle entrance animation for cards on page load */
+.fade-in-up {
+  animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
